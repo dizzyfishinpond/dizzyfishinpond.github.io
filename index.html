@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dizzyfishinpond — Games, Projects & Drawings</title>
+  <meta name="description" content="A student's personal pond for sharing games, coding projects, and drawing journey." />
+
+  <!-- Cute fish favicon. You can replace images/favicon.svg with your own .png/.ico if you like. -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+  <!-- Friendly, readable fonts. This is optional: the site still works if fonts cannot load. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <!-- All visual styling lives in style.css. -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ============================================================
+       SVG ART LIBRARY
+       The dizzy fish and small icons are drawn here so they can be
+       reused with <use href="#..."></use>. No image download needed.
+       ============================================================ -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="fishBodyGradient" x1="55" y1="35" x2="180" y2="145" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#8ee7d8" />
+        <stop offset="0.55" stop-color="#35aebb" />
+        <stop offset="1" stop-color="#17677f" />
+      </linearGradient>
+      <linearGradient id="fishFinGradient" x1="20" y1="30" x2="155" y2="145" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffd166" />
+        <stop offset="1" stop-color="#f27068" />
+      </linearGradient>
+    </defs>
+
+    <!-- Cute dizzy fish. Edit colors in the gradients above or in style.css. -->
+    <symbol id="dizzy-fish" viewBox="0 0 240 170">
+      <!-- Tail -->
+      <path d="M58 85 C39 70 25 54 17 35 C43 39 62 52 74 72 Z" fill="url(#fishFinGradient)" stroke="#123f4d" stroke-width="5" stroke-linejoin="round" />
+      <path d="M58 91 C38 106 25 122 17 140 C44 136 63 122 75 101 Z" fill="url(#fishFinGradient)" stroke="#123f4d" stroke-width="5" stroke-linejoin="round" />
+
+      <!-- Top and bottom fins -->
+      <path d="M88 47 C99 20 126 17 146 43 C126 37 106 39 88 47 Z" fill="url(#fishFinGradient)" stroke="#123f4d" stroke-width="5" stroke-linejoin="round" />
+      <path d="M101 126 C111 151 137 153 151 127 C134 135 117 135 101 126 Z" fill="url(#fishFinGradient)" stroke="#123f4d" stroke-width="5" stroke-linejoin="round" />
+
+      <!-- Body -->
+      <ellipse cx="116" cy="87" rx="70" ry="49" fill="url(#fishBodyGradient)" stroke="#123f4d" stroke-width="5" />
+
+      <!-- Side fin -->
+      <path d="M103 96 C126 101 139 116 132 134 C112 129 100 116 103 96 Z" fill="url(#fishFinGradient)" stroke="#123f4d" stroke-width="4" stroke-linejoin="round" />
+
+      <!-- Belly highlight -->
+      <path d="M70 104 C92 132 143 137 166 105 C143 119 94 120 70 104 Z" fill="#d8fff5" opacity="0.32" />
+
+      <!-- Scale marks -->
+      <path d="M91 76 Q103 88 91 100 M112 70 Q126 86 112 102" fill="none" stroke="#e7fffa" stroke-width="3" stroke-linecap="round" opacity="0.55" />
+
+      <!-- Big dizzy eye -->
+      <circle cx="157" cy="74" r="18" fill="#fffaf0" stroke="#123f4d" stroke-width="4" />
+      <g stroke="#123f4d" stroke-width="4.5" stroke-linecap="round">
+        <path d="M150 67 L164 81" />
+        <path d="M164 67 L150 81" />
+      </g>
+
+      <!-- Cheek and mouth -->
+      <circle cx="174" cy="93" r="6" fill="#ff9f9b" opacity="0.75" />
+      <path d="M176 99 Q184 107 193 98" fill="none" stroke="#123f4d" stroke-width="4" stroke-linecap="round" />
+
+      <!-- Orbiting dizzy stars -->
+      <g class="dizzy-stars" fill="#ffd166" stroke="#123f4d" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M190 35 L194 44 L204 45 L196.5 51.5 L198.8 61.3 L190 56.3 L181.3 61.3 L183.5 51.5 L176 45 L186 44 Z" />
+        <path d="M132 15 L134.5 20.5 L140.5 21.2 L136 25.2 L137.3 31.2 L132 28.2 L126.7 31.2 L128 25.2 L123.5 21.2 L129.5 20.5 Z" />
+        <circle cx="207" cy="82" r="5" />
+      </g>
+    </symbol>
+
+    <!-- Simple interface icons -->
+    <symbol id="icon-game" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 16 H34 C41 16 45 21 45 28 C45 34 41 37 36 35 L31 32 H17 L12 35 C7 37 3 34 3 28 C3 21 7 16 14 16 Z" />
+      <path d="M15 22 V30 M11 26 H19" />
+      <circle cx="31" cy="24" r="1.7" fill="currentColor" stroke="none" />
+      <circle cx="37" cy="29" r="1.7" fill="currentColor" stroke="none" />
+    </symbol>
+
+    <symbol id="icon-palette" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 6 C13 6 5 13.5 5 23 C5 31 11 37 19 37 C22 37 24 35 24 32 C24 30.5 23.3 29.3 22.3 28.3 C21.3 27.3 21 26 21.7 24.7 C22.4 23.4 23.7 23 25.2 23 H30 C37 23 43 18.5 43 12 C43 8 34.7 6 24 6 Z" />
+      <circle cx="15" cy="19" r="2.2" fill="currentColor" stroke="none" />
+      <circle cx="22" cy="14" r="2.2" fill="currentColor" stroke="none" />
+      <circle cx="31" cy="15" r="2.2" fill="currentColor" stroke="none" />
+      <circle cx="35" cy="22" r="2.2" fill="currentColor" stroke="none" />
+    </symbol>
+
+    <symbol id="icon-info" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="24" r="18" />
+      <path d="M24 21 V34" />
+      <circle cx="24" cy="14.5" r="2.2" fill="currentColor" stroke="none" />
+    </symbol>
+
+    <symbol id="icon-arrow-right" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 24 H42" />
+      <path d="M29 11 L42 24 L29 37" />
+    </symbol>
+
+    <symbol id="icon-arrow-left" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M43 24 H6" />
+      <path d="M19 11 L6 24 L19 37" />
+    </symbol>
+
+    <symbol id="icon-close" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 8 L40 40" />
+      <path d="M40 8 L8 40" />
+    </symbol>
+
+    <symbol id="icon-search" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="21" cy="21" r="13" />
+      <path d="M31 31 L42 42" />
+    </symbol>
+  </svg>
+
+  <!-- =======================
+       HEADER + MAIN MENU
+       ======================= -->
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <!-- ✏️ EDIT SITE NAME: The visible name is inside .brand-name. -->
+      <a class="brand" href="#home" aria-label="dizzyfishinpond home">
+        <svg class="brand-mark" aria-hidden="true">
+          <use href="#dizzy-fish"></use>
+        </svg>
+        <span class="brand-name">dizzy<em>fish</em>inpond</span>
+      </a>
+
+      <!-- Mobile menu button. script.js controls opening/closing. -->
+      <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false">
+        <span class="nav-toggle-icon" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#games">Games &amp; Projects</a></li>
+          <li><a href="#drawings">Drawing Journey</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =======================
+         1. HOME
+         ======================= -->
+    <section id="home" class="section section--hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">A student's tiny corner of the web</p>
+
+          <!-- ✏️ EDIT MAIN SITE TITLE / INTRO TEXT HERE -->
+          <h1 class="site-title">dizzy<span class="title-fish">fish</span>inpond</h1>
+          <p class="hero-intro">
+            Hi! I make little games, curious coding projects, and drawings.
+            Follow the dizzy fish through my pond of ideas — and maybe leave a ripple.
+          </p>
+
+          <!-- Quick menu to jump to each section -->
+          <nav class="hero-menu" aria-label="Jump to a section">
+            <a class="menu-tile menu-tile--games" href="#games">
+              <span class="menu-icon-wrap">
+                <svg class="icon" aria-hidden="true"><use href="#icon-game"></use></svg>
+              </span>
+              <span class="menu-text">
+                <strong>Games &amp; Projects</strong>
+                <small>Play something I made</small>
+              </span>
+              <svg class="icon menu-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </a>
+
+            <a class="menu-tile menu-tile--drawings" href="#drawings">
+              <span class="menu-icon-wrap">
+                <svg class="icon" aria-hidden="true"><use href="#icon-palette"></use></svg>
+              </span>
+              <span class="menu-text">
+                <strong>Drawing Journey</strong>
+                <small>See art by year</small>
+              </span>
+              <svg class="icon menu-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </a>
+
+            <a class="menu-tile menu-tile--about" href="#about">
+              <span class="menu-icon-wrap">
+                <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+              </span>
+              <span class="menu-text">
+                <strong>About</strong>
+                <small>Get to know me</small>
+              </span>
+              <svg class="icon menu-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Decorative pond scene. The fish is the same SVG symbol from above. -->
+        <div class="hero-visual">
+          <div class="pond-scene" role="img" aria-label="A calm blue and green pond with a cute dizzy fish, bubbles, reeds, and lily pads">
+            <span class="bubble bubble--1" aria-hidden="true"></span>
+            <span class="bubble bubble--2" aria-hidden="true"></span>
+            <span class="bubble bubble--3" aria-hidden="true"></span>
+            <span class="bubble bubble--4" aria-hidden="true"></span>
+            <span class="bubble bubble--5" aria-hidden="true"></span>
+
+            <svg class="pond-reeds pond-reeds--left" viewBox="0 0 110 190" aria-hidden="true">
+              <path d="M24 190 C20 128 31 78 17 18" fill="none" stroke="#246f63" stroke-width="7" stroke-linecap="round" />
+              <path d="M53 190 C52 126 50 78 62 28" fill="none" stroke="#2f8b73" stroke-width="7" stroke-linecap="round" />
+              <path d="M82 190 C85 139 78 101 94 55" fill="none" stroke="#246f63" stroke-width="7" stroke-linecap="round" />
+              <ellipse cx="16" cy="17" rx="10" ry="22" fill="#7a5b45" transform="rotate(-12 16 17)" />
+              <ellipse cx="63" cy="27" rx="10" ry="23" fill="#8a684d" transform="rotate(8 63 27)" />
+            </svg>
+
+            <svg class="pond-reeds pond-reeds--right" viewBox="0 0 110 190" aria-hidden="true">
+              <path d="M24 190 C20 128 31 78 17 18" fill="none" stroke="#246f63" stroke-width="7" stroke-linecap="round" />
+              <path d="M53 190 C52 126 50 78 62 28" fill="none" stroke="#2f8b73" stroke-width="7" stroke-linecap="round" />
+              <ellipse cx="16" cy="17" rx="10" ry="22" fill="#7a5b45" transform="rotate(-12 16 17)" />
+            </svg>
+
+            <svg class="pond-lily pond-lily--one" viewBox="0 0 120 82" aria-hidden="true">
+              <path d="M60 41 L110 15 A55 36 0 1 0 110 67 Z" fill="#58b77b" stroke="#174d48" stroke-width="5" stroke-linejoin="round" />
+              <path d="M60 41 Q42 30 20 24 M60 41 Q42 51 20 58 M60 41 Q65 25 65 9" fill="none" stroke="#d8f5c9" stroke-width="3" stroke-linecap="round" opacity="0.75" />
+            </svg>
+
+            <div class="fish-shadow" aria-hidden="true"></div>
+            <svg class="hero-fish" aria-hidden="true">
+              <use href="#dizzy-fish"></use>
+            </svg>
+
+            <svg class="pond-lily pond-lily--two" viewBox="0 0 120 82" aria-hidden="true">
+              <path d="M60 41 L110 15 A55 36 0 1 0 110 67 Z" fill="#69c98a" stroke="#174d48" stroke-width="5" stroke-linejoin="round" />
+              <path d="M60 41 Q42 30 20 24 M60 41 Q42 51 20 58" fill="none" stroke="#d8f5c9" stroke-width="3" stroke-linecap="round" opacity="0.75" />
+              <circle cx="72" cy="25" r="8" fill="#ffb7c8" stroke="#174d48" stroke-width="3" />
+            </svg>
+          </div>
+          <p class="pond-caption">hand-drawn with HTML, CSS &amp; SVG</p>
+        </div>
+      </div>
+
+      <!-- Soft wave into the next section -->
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0 48 C180 92 330 10 520 38 C710 66 820 92 1010 62 C1190 34 1300 20 1440 48 L1440 90 L0 90 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =======================
+         2. GAMES AND PROJECTS
+         ======================= -->
+    <section id="games" class="section section--games">
+      <div class="wrap">
+        <header class="section-heading">
+          <p class="kicker">Play &amp; explore</p>
+          <h2>Games and Projects</h2>
+          <!-- ✏️ EDIT THE SECTION INTRO HERE IF YOU WANT -->
+          <p class="section-intro">
+            A pond of things I have built. Every screenshot, title, description, year, and button link can be changed.
+          </p>
+        </header>
+
+        <div class="card-grid">
+
+          <!-- ============================================================
+               ✏️ ADD A NEW GAME OR PROJECT CARD:
+               1. Copy this whole <article class="project-card"> block.
+               2. Paste the copy after the last </article> in this grid.
+               3. Change the image src, alt text, year, title, description,
+                  button text, and button href.
+               ============================================================ -->
+          <article class="project-card">
+            <div class="card-image">
+              <!-- ✏️ Replace images/game1.png with your screenshot file. -->
+              <img src="images/game1.png" alt="Colorful screenshot of the Pond Dash game" width="640" height="360" loading="lazy" data-local-image data-kind="Game screenshot" />
+              <span class="year-badge">2026</span>
+            </div>
+            <div class="card-body">
+              <!-- ✏️ EDIT TITLE AND DESCRIPTION HERE -->
+              <h3>Pond Dash</h3>
+              <p>A fast, silly little pond runner. Dodge reeds, collect bubbles, and try not to get too dizzy.</p>
+              <div class="card-footer">
+                <!-- ✏️ PASTE YOUR ITCH.IO OR GAME LINK IN href BELOW. -->
+                <a class="btn btn--play" href="https://your-itch-username.itch.io/pond-dash" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-game"></use></svg>
+                  Play
+                </a>
+                <span class="card-hint">itch.io link placeholder</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ✏️ COPY FROM THIS CARD TOO: SECOND GAME -->
+          <article class="project-card">
+            <div class="card-image">
+              <img src="images/game2.png" alt="Screenshot of Bubble Match with colorful bubbles" width="640" height="360" loading="lazy" data-local-image data-kind="Game screenshot" />
+              <span class="year-badge">2025</span>
+            </div>
+            <div class="card-body">
+              <h3>Bubble Match</h3>
+              <p>Match shiny bubbles and help the dizzy fish sort a very messy pond before the timer runs out.</p>
+              <div class="card-footer">
+                <a class="btn btn--play" href="https://your-itch-username.itch.io/bubble-match" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-game"></use></svg>
+                  Play
+                </a>
+                <span class="card-hint">replace the link</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ✏️ COPY FROM THIS CARD TOO: THIRD GAME -->
+          <article class="project-card">
+            <div class="card-image">
+              <img src="images/game3.png" alt="Screenshot of Starfish Catch" width="640" height="360" loading="lazy" data-local-image data-kind="Game screenshot" />
+              <span class="year-badge">2025</span>
+            </div>
+            <div class="card-body">
+              <h3>Starfish Catch</h3>
+              <p>A cozy catching game about collecting falling starfish before they splash back into the waves.</p>
+              <div class="card-footer">
+                <a class="btn btn--play" href="https://your-itch-username.itch.io/starfish-catch" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-game"></use></svg>
+                  Play
+                </a>
+                <span class="card-hint">replace the link</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ✏️ PROJECT CARD EXAMPLE: USE “VIEW” FOR NON-GAME PROJECTS -->
+          <article class="project-card">
+            <div class="card-image">
+              <img src="images/project1.png" alt="Preview of a drawing gallery website project" width="640" height="360" loading="lazy" data-local-image data-kind="Project screenshot" />
+              <span class="year-badge">2024</span>
+            </div>
+            <div class="card-body">
+              <h3>Sketchbook Gallery Site</h3>
+              <p>My first HTML and CSS gallery for organizing sketches by year. This pond website is the newest version.</p>
+              <div class="card-footer">
+                <!-- ✏️ Replace this with your GitHub repository, live project, or article link. -->
+                <a class="btn btn--view" href="https://github.com/your-username/your-project-repository" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                  View
+                </a>
+                <span class="card-hint">GitHub link placeholder</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="editing-tip">
+          Editing tip: search in <strong>index.html</strong> for “ADD A NEW GAME OR PROJECT CARD”, then copy the marked block.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================
+         3. DRAWING JOURNEY
+         ======================= -->
+    <section id="drawings" class="section section--drawings">
+      <div class="wrap">
+        <header class="section-heading">
+          <p class="kicker">Art by year</p>
+          <h2>Drawing Journey</h2>
+          <p class="section-intro">
+            Old sketches, new experiments, and everything in between. Click any drawing to see it bigger.
+          </p>
+        </header>
+
+        <div class="timeline">
+
+          <!-- ============================================================
+               ✏️ ADD A NEW YEAR GROUP:
+               Copy this whole <section class="timeline-year"> block,
+               paste it at the top or bottom of .timeline, then change
+               the id, the year marker, the h3, and the drawings inside.
+               ============================================================ -->
+
+          <!-- YEAR: 2022 -->
+          <section class="timeline-year" aria-labelledby="year-2022">
+            <div class="year-marker" aria-hidden="true"><span>2022</span></div>
+            <div class="year-content">
+              <h3 id="year-2022">2022 <small>the very first doodles</small></h3>
+
+              <div class="drawing-grid">
+                <!-- ============================================================
+                     ✏️ ADD A NEW DRAWING:
+                     Copy this whole <figure class="drawing-card"> block.
+                     Save your image in images/, then update:
+                     - img src
+                     - img alt
+                     - button data-title and data-year
+                     - visible <figcaption>
+                     ============================================================ -->
+                <figure class="drawing-card">
+                  <button class="drawing-trigger" type="button" data-title="First Fish Doodle" data-year="2022" aria-label="Open larger drawing: First Fish Doodle">
+                    <img src="images/drawing-2022-1.jpg" alt="Early pencil doodle of a round fish" width="800" height="600" loading="lazy" data-local-image data-kind="Drawing" />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                  </button>
+                  <figcaption>First Fish Doodle</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- YEAR: 2023 -->
+          <section class="timeline-year" aria-labelledby="year-2023">
+            <div class="year-marker" aria-hidden="true"><span>2023</span></div>
+            <div class="year-content">
+              <h3 id="year-2023">2023 <small>characters and color practice</small></h3>
+
+              <div class="drawing-grid">
+                <figure class="drawing-card">
+                  <button class="drawing-trigger" type="button" data-title="Pond Characters" data-year="2023" aria-label="Open larger drawing: Pond Characters">
+                    <img src="images/drawing-2023-1.jpg" alt="A page of original pond animal characters" width="800" height="600" loading="lazy" data-local-image data-kind="Drawing" />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                  </button>
+                  <figcaption>Pond Characters</figcaption>
+                </figure>
+
+                <!-- ✏️ COPY THIS FIGURE TO ADD ANOTHER DRAWING TO THE SAME YEAR -->
+                <figure class="drawing-card">
+                  <button class="drawing-trigger" type="button" data-title="First Color Practice" data-year="2023" aria-label="Open larger drawing: First Color Practice">
+                    <img src="images/drawing-2023-2.jpg" alt="Color practice with blue and green pond shapes" width="800" height="600" loading="lazy" data-local-image data-kind="Drawing" />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                  </button>
+                  <figcaption>First Color Practice</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- YEAR: 2024 -->
+          <section class="timeline-year" aria-labelledby="year-2024">
+            <div class="year-marker" aria-hidden="true"><span>2024</span></div>
+            <div class="year-content">
+              <h3 id="year-2024">2024 <small>the dizzy fish takes shape</small></h3>
+
+              <div class="drawing-grid">
+                <figure class="drawing-card">
+                  <button class="drawing-trigger" type="button" data-title="Dizzy Fish Main Character" data-year="2024" aria-label="Open larger drawing: Dizzy Fish Main Character">
+                    <img src="images/drawing-2024-1.jpg" alt="Colorful drawing of the dizzy fish as the main character" width="800" height="600" loading="lazy" data-local-image data-kind="Drawing" />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                  </button>
+                  <figcaption>Dizzy Fish Main Character</figcaption>
+                </figure>
+
+                <figure class="drawing-card">
+                  <button class="drawing-trigger" type="button" data-title="Reeds, Rocks and Ripples" data-year="2024" aria-label="Open larger drawing: Reeds, Rocks and Ripples">
+                    <img src="images/drawing-2024-2.jpg" alt="Pond landscape study with reeds, rocks and ripples" width="800" height="600" loading="lazy" data-local-image data-kind="Drawing" />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                  </button>
+                  <figcaption>Reeds, Rocks &amp; Ripples</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- YEAR: 2025 -->
+          <section class="timeline-year" aria-labelledby="year-2025">
+            <div class="year-marker" aria-hidden="true"><span>2025</span></div>
+            <div class="year-content">
+              <h3 id="year-2025">2025 <small>more sketches and pond friends</small></h3>
+
+              <div class="drawing-grid">
+                <figure class="drawing-card">
+                  <button class="drawing-trigger" type="button" data-title="Lily Pad Study" data-year="2025" aria-label="Open larger drawing: Lily Pad Study">
+                    <img src="images/drawing-2025-1.jpg" alt="Drawing study of lily pads on calm water" width="800" height="600" loading="lazy" data-local-image data-kind="Drawing" />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                  </button>
+                  <figcaption>Lily Pad Study</figcaption>
+                </figure>
+
+                <figure class="drawing-card">
+                  <button class="drawing-trigger" type="button" data-title="Rainy Pond Doodle" data-year="2025" aria-label="Open larger drawing: Rainy Pond Doodle">
+                    <img src="images/drawing-2025-2.jpg" alt="Doodle of rain drops making circles on a pond" width="800" height="600" loading="lazy" data-local-image data-kind="Drawing" />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                  </button>
+                  <figcaption>Rainy Pond Doodle</figcaption>
+                </figure>
+
+                <figure class="drawing-card">
+                  <button class="drawing-trigger" type="button" data-title="Fish Friends" data-year="2025" aria-label="Open larger drawing: Fish Friends">
+                    <img src="images/drawing-2025-3.jpg" alt="A group of colorful fish friends swimming together" width="800" height="600" loading="lazy" data-local-image data-kind="Drawing" />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                  </button>
+                  <figcaption>Fish Friends</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- YEAR: 2026 -->
+          <section class="timeline-year" aria-labelledby="year-2026">
+            <div class="year-marker" aria-hidden="true"><span>2026</span></div>
+            <div class="year-content">
+              <h3 id="year-2026">2026 <small>the newest sketchbook page</small></h3>
+
+              <div class="drawing-grid">
+                <figure class="drawing-card">
+                  <button class="drawing-trigger" type="button" data-title="New Sketchbook Page" data-year="2026" aria-label="Open larger drawing: New Sketchbook Page">
+                    <img src="images/drawing-2026-1.jpg" alt="Newest sketchbook page with pond ideas" width="800" height="600" loading="lazy" data-local-image data-kind="Drawing" />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg class="icon"><use href="#icon-search"></use></svg>
+                    </span>
+                  </button>
+                  <figcaption>New Sketchbook Page</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <p class="editing-tip editing-tip--light">
+          Editing tip: search for “ADD A NEW DRAWING” or “ADD A NEW YEAR GROUP” in <strong>index.html</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================
+         4. ABOUT
+         ======================= -->
+    <section id="about" class="section section--about">
+      <div class="wrap">
+        <div class="about-card">
+          <div class="about-art" aria-hidden="true">
+            <div class="about-pond">
+              <span class="bubble bubble--a1"></span>
+              <span class="bubble bubble--a2"></span>
+              <span class="bubble bubble--a3"></span>
+              <svg class="about-fish">
+                <use href="#dizzy-fish"></use>
+              </svg>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <p class="kicker">About me</p>
+            <h2>Behind the dizzy fish</h2>
+
+            <!-- ✏️ EDIT YOUR ABOUT PARAGRAPHS HERE.
+                 Do not add your full name, school, address, phone, email,
+                 or other private details unless a trusted adult says it is safe. -->
+            <p>
+              Hi! I am a student who loves drawing silly characters, building tiny browser games,
+              and figuring out how websites work. This pond is where I collect my games, projects,
+              and drawings as I learn.
+            </p>
+            <p>
+              Some of my older drawings are rough, but I like keeping them here because they show
+              how much I have practiced. Thanks for stopping by — and watch out for bubbles!
+            </p>
+
+            <div class="privacy-note">
+              <strong>Privacy note:</strong> this website intentionally does not include my full name,
+              school, address, or personal contact details.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================
+       FOOTER
+       ======================= -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand brand--footer" href="#home" aria-label="dizzyfishinpond back to home">
+          <svg class="brand-mark" aria-hidden="true">
+            <use href="#dizzy-fish"></use>
+          </svg>
+          <span class="brand-name">dizzy<em>fish</em>inpond</span>
+        </a>
+        <p class="footer-note">Made with plain HTML, CSS &amp; JavaScript. No sound autoplays here.</p>
+      </div>
+      <a class="back-to-top" href="#home">Back to the surface ↑</a>
+    </div>
+  </footer>
+
+  <!-- =======================
+       LIGHTBOX
+       Opens drawings bigger. script.js makes this work.
+       ======================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+
+    <div class="lightbox-dialog" role="document">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close enlarged drawing">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous drawing">
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <img id="lightbox-image" src="" alt="" />
+        <figcaption class="lightbox-caption">
+          <span class="lightbox-caption-text">
+            <strong id="lightbox-title"></strong>
+            <small id="lightbox-year"></small>
+          </span>
+          <span class="lightbox-count" id="lightbox-count"></span>
+        </figcaption>
+      </figure>
+
+      <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next drawing">
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- All interactions are in script.js. No frameworks or build tools. -->
+  <script src="script.js"></script>
+</body>
+</html>

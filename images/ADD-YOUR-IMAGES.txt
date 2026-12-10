@@ -1,0 +1,41 @@
+dizzyfishinpond — images folder
+================================
+
+Put your own pictures in this folder.
+
+The current index.html looks for these exact file names:
+
+Games and projects
+------------------
+game1.png       -> Pond Dash screenshot
+game2.png       -> Bubble Match screenshot
+game3.png       -> Starfish Catch screenshot
+project1.png    -> Sketchbook Gallery Site preview
+
+Drawings
+--------
+drawing-2022-1.jpg
+drawing-2023-1.jpg
+drawing-2023-2.jpg
+drawing-2024-1.jpg
+drawing-2024-2.jpg
+drawing-2025-1.jpg
+drawing-2025-2.jpg
+drawing-2025-3.jpg
+drawing-2026-1.jpg
+
+Other files
+-----------
+favicon.svg     -> The small fish icon shown in the browser tab.
+
+Helpful tips
+------------
+1. If your file is named differently, either rename the file to match the
+   list above or update the src="images/..." path in index.html.
+2. PNG is good for screenshots with sharp text. JPG or WebP is good for drawings/photos.
+3. Suggested screenshot size: about 1280 x 720 pixels (16:9).
+4. Suggested drawing size: about 1200 x 900 pixels (4:3), though other sizes work.
+5. Try to keep each image under about 1 MB so the website loads quickly.
+6. Before your images are added, the website shows labeled pond-colored
+   placeholders. Once a real file with the matching name is in this folder,
+   it will appear automatically after you refresh the page.
