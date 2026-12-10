@@ -591,6 +591,315 @@
         </div>
       </div>
     </section>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How well do you know me?</title>
+<style>
+  :root {
+    --deep: #0f3d3e;
+    --water: #2a7f8f;
+    --foam: #dff1ee;
+    --pad: #6fae5b;
+    --koi: #ff7a45;
+    --ink: #10282a;
+    --wrong: #c8443a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--foam) 0%, #9fd3d0 60%, var(--water) 100%);
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 48px;
+  }
+  .wrap { width: 100%; max-width: 640px; }
+  .back { color: var(--deep); text-decoration: none; font-weight: bold; }
+  .back:hover { text-decoration: underline; }
+  h1 { margin: 12px 0 4px; font-size: 2rem; color: var(--deep); }
+  .sub { margin: 0 0 20px; color: var(--deep); }
+
+  .card {
+    background: #fff;
+    border: 3px solid var(--deep);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 6px 0 var(--deep);
+  }
+  .hidden { display: none; }
+  .big-fish { font-size: 3rem; margin: 0 0 8px; }
+
+  button.main {
+    font: inherit;
+    font-weight: bold;
+    padding: 12px 22px;
+    border: 3px solid var(--deep);
+    border-radius: 12px;
+    background: var(--koi);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--deep);
+  }
+  button.main:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--deep); }
+  button:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+
+  /* Progress track: the fish swims along as you answer */
+  .track {
+    position: relative;
+    height: 14px;
+    background: var(--foam);
+    border: 2px solid var(--deep);
+    border-radius: 999px;
+    margin: 6px 0 22px;
+  }
+  .track .fill {
+    height: 100%;
+    width: 0%;
+    background: var(--water);
+    border-radius: 999px;
+    transition: width .5s ease;
+  }
+  .track .fish {
+    position: absolute;
+    top: -14px;
+    left: 0%;
+    font-size: 1.6rem;
+    transition: left .5s ease;
+    transform: translateX(-50%) scaleX(-1);
+  }
+  .meta { display: flex; justify-content: space-between; font-size: .9rem; color: var(--water); font-weight: bold; }
+  .q { font-size: 1.25rem; line-height: 1.4; margin: 14px 0; }
+
+  .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    padding: 12px 14px;
+    margin: 8px 0;
+    border: 2px solid var(--deep);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .opt:hover:not(:disabled) { background: var(--foam); }
+  .opt.right { background: var(--pad); color: #fff; border-color: #3f7a30; }
+  .opt.bad { background: var(--wrong); color: #fff; border-color: #8f2c25; }
+  .opt:disabled { cursor: default; }
+
+  .why { margin: 14px 0; padding: 12px; border-radius: 12px; background: var(--foam); line-height: 1.4; }
+  .score { font-size: 3rem; margin: 8px 0; color: var(--deep); }
+  .msg { font-size: 1.1rem; margin-bottom: 18px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; Back to the pond</a>
+  <h1>How well do you know fish?</h1>
+  <p class="sub">Answer a few questions.</p>
+
+  <!-- START SCREEN -->
+  <div class="card" id="start">
+    <div class="big-fish">🐟</div>
+    <p id="intro"></p>
+    <button class="main" id="startBtn">Start quiz</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="card hidden" id="quiz">
+    <div class="meta"><span id="count"></span><span id="scoreNow"></span></div>
+    <div class="track"><div class="fill" id="fill"></div><div class="fish" id="fish">🐟</div></div>
+    <div class="q" id="question"></div>
+    <div id="options"></div>
+    <div class="why hidden" id="why"></div>
+    <button class="main hidden" id="nextBtn">Next question</button>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="card hidden" id="result">
+    <div class="score" id="score"></div>
+    <div class="msg" id="resultMsg"></div>
+    <button class="main" id="againBtn">Play again</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   THIS PART IS FOR YOU TO EDIT.
+
+   1) QUIZ_INTRO: the text people see before they start.
+
+   2) QUESTIONS: these are SAMPLE questions. Change every
+      one so the answers are really about you!
+
+      To add a question, copy one block (from { to },),
+      paste it below the last one, and change the words.
+
+      question:  what the visitor is asked
+      options:   the answer choices (3 or 4 works best)
+      answer:    which option is the TRUE one. Counting starts
+                 at 0, so 0 = first, 1 = second, 2 = third,
+                 3 = fourth
+      funFact:   a little message shown after they answer
+   ===================================================== */
+
+const QUIZ_INTRO = "Think you know me? Try these questions and see how many you get right.";
+
+const QUESTIONS = [
+  {
+    question: "What is my favourite food?",            // EDIT ME
+    options: ["Pizza", "Noodles", "raw panner", "Ice cream"],
+    answer: 1,
+    funFact: "Yep,i used to hate it but one day,
+      my aunt  forced me eat it and hence that is how i found my love"   // EDIT ME
+  },
+  {
+    question: "What type of games were my favourite?",        // EDIT ME
+    options: ["GBA", "DC", "3D", "poly"],
+    answer: 0,
+    funFact: "my potato phone can only handle dis."
+  },
+  {
+    question: what is my avarage time i solve rubix's cube?",   // EDIT ME
+    options: ["under 1 min", "5 min", "2min", "1 hour"],
+    answer: 2,
+    funFact: "hehe."
+  },
+  {
+    question: "Which game do I play a lot?",           // EDIT ME
+    options: ["Minecraft", "FNAF", "Roblox", "Chess"],
+    answer: 1,
+    funFact: "yea."
+  },
+  {
+    question: "What is my favourite colour?",          // EDIT ME
+    options: ["Blue", "Red", "Green", "Purple"],
+    answer: 0,
+    funFact: "Like the ocean, if u get dis wrong like r u dumb?"
+  },
+  {
+    question: "What would I pick for a day off?",      // EDIT ME
+    options: ["Gaming all day", "Going outside", "Sleeping in", "Reading"],
+    answer: 2,
+    funFact: "No surprise there."
+  }
+];
+
+/* Messages shown at the end. The first number is the share of
+   questions they got right (1 = all, 0.5 = half). EDIT these too. */
+const RESULT_MESSAGES = [
+  { min: 1,   text: "hmm i see how it is" },
+  { min: 0.7, text: "i like lemon trees tho." },
+  { min: 0.4, text: "decent huh" },
+  { min: 0,   text: "dawg" }
+];
+/* ===== END OF THE PART YOU EDIT. Code below runs the quiz. ===== */
+
+const $ = (id) => document.getElementById(id);
+let list = [];
+let index = 0;
+let score = 0;
+
+$("intro").textContent = QUIZ_INTRO;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  // Mix up the question order and the answer order each time
+  list = shuffle(QUESTIONS).map(q => {
+    const opts = q.options.map((text, i) => ({ text, correct: i === q.answer }));
+    return { question: q.question, funFact: q.funFact, opts: shuffle(opts) };
+  });
+  index = 0;
+  score = 0;
+  $("start").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = list[index];
+  $("count").textContent = "Question " + (index + 1) + " of " + list.length;
+  $("scoreNow").textContent = "Score: " + score;
+  $("question").textContent = q.question;
+  $("why").classList.add("hidden");
+  $("nextBtn").classList.add("hidden");
+  const pct = (index / list.length) * 100;
+  $("fill").style.width = pct + "%";
+  $("fish").style.left = pct + "%";
+
+  $("options").innerHTML = "";
+  q.opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = o.text;
+    b.onclick = () => answer(i);
+    $("options").appendChild(b);
+  });
+}
+
+function answer(picked) {
+  const q = list[index];
+  const buttons = document.querySelectorAll(".opt");
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (q.opts[i].correct) b.classList.add("right");
+  });
+  const wasRight = q.opts[picked].correct;
+  if (wasRight) {
+    score++;
+  } else {
+    buttons[picked].classList.add("bad");
+  }
+  $("scoreNow").textContent = "Score: " + score;
+  $("why").textContent = (wasRight ? "Correct! " : "Nope! ") + (q.funFact || "");
+  $("why").classList.remove("hidden");
+  $("nextBtn").textContent = index === list.length - 1 ? "See my score" : "Next question";
+  $("nextBtn").classList.remove("hidden");
+}
+
+function next() {
+  index++;
+  if (index < list.length) {
+    showQuestion();
+  } else {
+    finish();
+  }
+}
+
+function finish() {
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  $("score").textContent = score + " / " + list.length;
+  const ratio = score / list.length;
+  const found = RESULT_MESSAGES.find(m => ratio >= m.min);
+  $("resultMsg").textContent = found ? found.text : "";
+}
+
+function again() {
+  $("result").classList.add("hidden");
+  $("start").classList.remove("hidden");
+}
+
+$("startBtn").onclick = startQuiz;
+$("nextBtn").onclick = next;
+$("againBtn").onclick = again;
+</script>
+</body>
+</html>
   </main>
 
   <!-- =======================
